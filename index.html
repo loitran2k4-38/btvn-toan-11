@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap">
-<script>window.APP_VERSION = "202611031254";</script>
-<link rel="stylesheet" href="assets/style.css?v=202611031254">
+<script>window.APP_VERSION = "202612131323";</script>
+<link rel="stylesheet" href="assets/style.css?v=202612131323">
 </head>
 <body>
 <main class="wrap">
@@ -36,7 +36,7 @@
   <p class="foot">Bài làm được lưu trên máy của em, nên hãy dùng cùng một điện thoại hoặc máy tính khi làm tiếp.</p>
 </main>
 
-<script src="data/catalog.js?v=202611031254"></script>
+<script src="data/catalog.js?v=202612131323"></script>
 <script>
 (function () {
   const C = window.CATALOG;
@@ -48,6 +48,7 @@
   const fold = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
 
   // Tiến độ một mã đề (đề 1 dùng khoá cũ btvn-<slug>)
+  const fmtScore = x => String(Math.round((x + 1e-9) * 100) / 100).replace(".", ",");
   function deProgress(slug, k) {
     try {
       const s = JSON.parse(localStorage.getItem("btvn-" + slug + (k === 1 ? "" : "-de" + k)) || "null");
@@ -55,7 +56,13 @@
       const done = Object.values(s.ans).filter(r => "v" in r);
       const ok = done.filter(r => r.ok).length;
       if (!done.length) return { k, state: "new", updated: s.updated || 0 };
-      return { k, state: done.length >= s.total ? "done" : "doing", done: done.length, ok, total: s.total, updated: s.updated || 0 };
+      return {
+        k, state: done.length >= s.total ? "done" : "doing",
+        done: done.length, ok, total: s.total,
+        score: typeof s.score === "number" ? s.score : null,
+        maxScore: typeof s.maxScore === "number" ? s.maxScore : null,
+        updated: s.updated || 0
+      };
     } catch (e) { return { k, state: "new", updated: 0 }; }
   }
   // Tiến độ cả bài: đang làm nếu có đề làm dở; đã xong nếu có đề làm xong và không đề nào dở
@@ -141,7 +148,9 @@
       if (soon) addPill("Sắp có", "soon");
       else if (r.p.state === "new") addPill(r.p.des.length > 1 ? `${r.p.des.length} mã đề · chưa làm` : "Chưa làm", "new");
       else r.p.des.forEach(d => addPill(
-        d.state === "done" ? `Đề ${d.k} ✓ ${d.ok}/${d.total}` : d.state === "doing" ? `Đề ${d.k} · ${d.done}/${d.total}` : `Đề ${d.k}`,
+        d.state === "done"
+          ? (d.maxScore ? `Đề ${d.k} ✓ ${fmtScore(d.score)}/${fmtScore(d.maxScore)}đ` : `Đề ${d.k} ✓ ${d.ok}/${d.total}`)
+          : d.state === "doing" ? `Đề ${d.k} · ${d.done}/${d.total}` : `Đề ${d.k}`,
         d.state === "new" ? "soon" : d.state));
       a.querySelector(".so").textContent = r.l.so;
       a.querySelector(".t").textContent = r.l.title;

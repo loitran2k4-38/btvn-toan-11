@@ -97,6 +97,7 @@ input[type="text"]:focus-visible { outline: none; border-color: var(--accent); b
 .bar { height: 8px; background: var(--accent-soft); border-radius: 99px; overflow: hidden; display: flex; }
 .bar span { display: block; height: 100%; transition: width .3s ease; }
 .bar .b-ok { background: var(--ok); }
+.bar .b-part { background: var(--warn); }
 .bar .b-bad { background: var(--bad); }
 
 /* Sections */
@@ -116,15 +117,18 @@ section.part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; 
   padding: 18px 18px 16px; display: grid; gap: 14px; min-width: 0;
 }
 .q.is-ok { border-color: color-mix(in srgb, var(--ok) 55%, var(--line)); }
+.q.is-part { border-color: color-mix(in srgb, var(--warn) 55%, var(--line)); }
 .q.is-bad { border-color: color-mix(in srgb, var(--bad) 55%, var(--line)); }
 .q-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .q-num { font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+.q-pts { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-radius: 99px; padding: 2px 8px; font-variant-numeric: tabular-nums; }
 .chip { font-size: 12px; font-weight: 600; letter-spacing: .04em; padding: 2px 9px; border-radius: 99px; border: 1px solid currentColor; }
 .lv-de { color: var(--ok); }
 .lv-vua { color: var(--accent); }
 .lv-kho { color: var(--bad); }
-.q-status { margin-left: auto; font-size: 13px; font-weight: 600; }
+.q-status { margin-left: auto; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .q-status.ok { color: var(--ok); }
+.q-status.part { color: var(--warn); }
 .q-status.bad { color: var(--bad); }
 .q-text { overflow-x: auto; }
 .q-text p { margin: 0 0 6px; }
@@ -172,6 +176,9 @@ section.part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; 
 .box { border-radius: 6px; padding: 10px 14px; font-size: 15px; overflow-x: auto; }
 .box.hint { background: var(--warn-soft); }
 .box.hint b { color: var(--warn); }
+.box.formula-box { background: var(--accent-soft); border-left: 3px solid var(--accent); }
+.box.formula-box b { color: var(--accent); }
+.btn.fbtn { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); color: var(--accent); }
 .box.fb-ok { background: var(--ok-soft); color: var(--ok); font-weight: 600; }
 .box.fb-bad { background: var(--bad-soft); color: var(--bad); font-weight: 600; }
 .box.sol { border: 1px dashed var(--line); }
@@ -230,6 +237,7 @@ a.btn { text-decoration: none; display: inline-block; justify-self: start; }
 .qdot:hover { border-color: var(--accent); color: var(--accent); }
 .qdot:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 1px; }
 .qdot.ok { background: var(--ok); border-color: var(--ok); color: var(--sheet); }
+.qdot.part { background: var(--warn); border-color: var(--warn); color: var(--sheet); }
 .qdot.bad { background: var(--bad); border-color: var(--bad); color: var(--sheet); }
 
 .prev-next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -289,7 +297,7 @@ a.btn { text-decoration: none; display: inline-block; justify-self: start; }
 
 .lessons { display: grid; border-top: 1px solid var(--line); }
 .lesson {
-  display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 2px 14px; align-items: center;
+  display: grid; grid-template-columns: minmax(56px, auto) minmax(0, 1fr) auto; gap: 2px 14px; align-items: center;
   padding: 12px 18px; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line);
 }
 .lesson:last-child { border-bottom: 0; border-radius: 0 0 6px 6px; }
@@ -441,3 +449,107 @@ a.lesson:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px;
 .q-text, .box, .recap, .note, .def, .ex-q, .ex-sol, .formula, .tbl, .opt,
 .th-body > p, .th-body > ul, .th-body > ol { overflow-y: hidden; }
 .q-text, .ex-q, .ex-sol, .th-body > p { padding-block: 2px; }
+
+/* ---------- Trắc nghiệm luyện nhớ ngay trong trang Lý thuyết */
+.th-quiz {
+  border: 1.5px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  background: color-mix(in srgb, var(--accent-soft) 35%, var(--sheet));
+  border-radius: 6px; padding: 14px 16px; display: grid; gap: 12px; min-width: 0;
+}
+.th-quiz-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.th-quiz-title { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.th-quiz-score { font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.th-quiz-item {
+  background: var(--sheet); border: 1px solid var(--line); border-radius: 6px;
+  padding: 12px 14px; display: grid; gap: 10px; min-width: 0;
+}
+.th-quiz-item.done { border-color: color-mix(in srgb, var(--ok) 55%, var(--line)); }
+.th-quiz-q { font-size: 15px; overflow-x: auto; overflow-y: hidden; }
+.th-quiz-q p { margin: 0; }
+.th-quiz-fb { font-size: 14px; border-radius: 6px; padding: 8px 11px; overflow-x: auto; overflow-y: hidden; }
+.th-quiz-fb.ok { background: var(--ok-soft); color: var(--ok); }
+.th-quiz-fb.bad { background: var(--bad-soft); color: var(--bad); }
+.th-quiz-reset {
+  justify-self: start; font: 600 13px var(--font-body); color: var(--accent);
+  background: none; border: 0; padding: 2px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+@media (max-width: 520px) {
+  .th-quiz { padding: 12px; }
+  .th-quiz-item { padding: 10px 12px; }
+}
+
+/* ---------- Trắc nghiệm Đúng/Sai 4 ý */
+.tf-list { display: grid; gap: 8px; }
+.tf-item {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 10px; align-items: center;
+  padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 6px; background: var(--sheet);
+}
+.tf-item.is-right { border-color: color-mix(in srgb, var(--ok) 60%, var(--line)); background: color-mix(in srgb, var(--ok-soft) 45%, var(--sheet)); }
+.tf-item.is-wrong { border-color: color-mix(in srgb, var(--bad) 60%, var(--line)); background: color-mix(in srgb, var(--bad-soft) 45%, var(--sheet)); }
+.tf-lbl { font-weight: 700; color: var(--accent); font-size: 15px; align-self: start; padding-top: 2px; }
+.tf-text { min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.tf-btns { display: flex; gap: 6px; flex-wrap: nowrap; }
+.tf-btn {
+  font: 600 13px var(--font-body); padding: 5px 11px; border-radius: 6px; cursor: pointer;
+  border: 1.5px solid var(--line); background: var(--sheet); color: var(--ink); white-space: nowrap;
+}
+.tf-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.tf-btn:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 1px; }
+.tf-btn.sel { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tf-btn.right { background: var(--ok); border-color: var(--ok); color: var(--sheet); }
+.tf-btn.wrong { background: var(--bad); border-color: var(--bad); color: var(--sheet); }
+.tf-btn:disabled { cursor: default; }
+@media (max-width: 560px) {
+  .tf-item { grid-template-columns: auto minmax(0, 1fr); }
+  .tf-btns { grid-column: 1 / -1; justify-content: flex-end; }
+}
+
+/* ---------- Tự luận (tự giải ra giấy & tự chấm điểm) */
+.essay-note { font-size: 14px; color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; }
+.self-grade { display: grid; gap: 10px; padding: 12px 14px; border-radius: 6px; background: var(--paper); border: 1.5px solid var(--line); }
+.self-grade h4 { margin: 0; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
+.sg-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; }
+.sg-label { font-size: 14px; font-weight: 500; }
+.sg-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.sg-btn {
+  font: 600 13px var(--font-body); padding: 5px 11px; border-radius: 6px; cursor: pointer;
+  border: 1.5px solid var(--line); background: var(--sheet); color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.sg-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.sg-btn.sel { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.sg-btn.locked-ok { background: var(--ok); border-color: var(--ok); color: var(--sheet); }
+.sg-btn.locked-part { background: var(--warn); border-color: var(--warn); color: var(--sheet); }
+.sg-btn.locked-bad { background: var(--bad); border-color: var(--bad); color: var(--sheet); }
+.sg-btn:disabled { cursor: default; }
+@media (max-width: 560px) { .sg-row { grid-template-columns: minmax(0, 1fr); } }
+
+.box.fb-part { background: var(--warn-soft); color: var(--warn); font-weight: 600; }
+
+/* ---------- Đồng hồ bấm giờ thi thử */
+.timer-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px;
+}
+.timer-left { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.timer-val { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.timer-val.warn { color: var(--warn); }
+.timer-val.urgent { color: var(--bad); }
+.timer-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.timer-btns .btn { padding: 5px 12px; font-size: 13px; }
+
+/* ---------- Bảng thống kê trong đề câu hỏi & Hình vẽ hình học SVG */
+.q-text .tbl { margin-top: 8px; }
+.q-text .tbl table { min-width: 0; font-size: 14px; }
+.q-text .tbl th, .q-text .tbl td { padding: 6px 8px; text-align: center; white-space: nowrap; }
+.q-text .tbl th:first-child, .q-text .tbl td:first-child { text-align: left; font-weight: 600; background: var(--paper); }
+.fig { display: flex; justify-content: center; padding: 4px 0; }
+.fig svg .solid { stroke: var(--ink); stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig svg .dash { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; stroke-linecap: round; }
+.fig svg .hl { stroke: var(--accent); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig svg .hl-fill { fill: var(--accent-soft); fill-opacity: .65; stroke: var(--accent); stroke-width: 1.6; }
+.fig svg .axis { stroke: var(--muted); stroke-width: 1.3; fill: none; }
+.fig svg .pt { fill: var(--accent); }
+.fig svg .pt-ink { fill: var(--ink); }
+.fig svg .lbl { fill: var(--ink); font: 600 13px var(--font-body); }
+.fig svg .lbl-accent { fill: var(--accent); font: 700 13px var(--font-body); }
+.fig svg .lbl-muted { fill: var(--muted); font: 500 12px var(--font-body); }

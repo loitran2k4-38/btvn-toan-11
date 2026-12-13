@@ -4,12 +4,16 @@ const R = String.raw;
 
 const PARTS = [
   { id: "A", title: "Nhận biết cấp số nhân",
+    formula: R`$u_{n+1} = u_n\cdot q$ ($q = \dfrac{u_{n+1}}{u_n}$ không đổi). Ba số khác $0$ lập thành CSN $\iff b^2 = a\cdot c$.`,
     recap: R`<b>Nhắc lại:</b> $(u_n)$ là cấp số nhân $\Leftrightarrow u_{n+1} = u_n \cdot q$ với mọi $n$, số $q$ không đổi gọi là <b>công bội</b>. Ba số khác $0$ là $a, b, c$ (theo thứ tự) lập thành cấp số nhân $\Leftrightarrow b^2 = a\cdot c$.` },
   { id: "B", title: "Số hạng tổng quát",
+    formula: R`$u_n = u_1\cdot q^{\,n-1}$ (chia hai số hạng: $\dfrac{u_k}{u_m} = q^{\,k-m}$).`,
     recap: R`<b>Nhắc lại:</b> $u_n = u_1 \cdot q^{\,n-1}$. Muốn tìm $q$, thường lấy hai số hạng chia cho nhau để $u_1$ bị triệt tiêu.` },
   { id: "C", title: "Tổng n số hạng đầu",
+    formula: R`Với $q \ne 1$: $S_n = u_1\cdot\dfrac{1 - q^n}{1 - q} = u_1\cdot\dfrac{q^n - 1}{q - 1}$. Với $q = 1$: $S_n = n\,u_1$.`,
     recap: R`<b>Nhắc lại:</b> với $q \ne 1$: tổng $n$ số hạng đầu là $S_n = u_1\cdot\dfrac{1 - q^n}{1 - q}$. Với $q = 1$: $S_n = n\,u_1$.` },
   { id: "D", title: "Bài toán thực tế",
+    formula: R`Tăng $p\%$ mỗi kì: $q = 1 + \dfrac{p}{100}$; giảm $p\%$: $q = 1 - \dfrac{p}{100}$; phân đôi: $q = 2$. Dùng $u_n = u_1 q^{n-1}$ hoặc $S_n = u_1\dfrac{1 - q^n}{1 - q}$.`,
     recap: R`<b>Nhắc lại:</b> đại lượng nào cứ sau mỗi kì lại <b>nhân</b> lên một số lần cố định (gấp đôi, tăng $5\%$, …) là cấp số nhân. Tăng $5\%$ nghĩa là nhân với $1{,}05$.` }
 ];
 
@@ -88,7 +92,7 @@ const QS = [
 ];
 
 // ---------- LÝ THUYẾT
-const { def, formula, note, ex } = window.T;
+const { def, formula, note, ex, quiz } = window.T;
 
 const THEORY = [
   { id: "dinh-nghia", title: "Cấp số nhân là gì?",
@@ -106,21 +110,36 @@ const THEORY = [
       + formula(R`u_n = u_1 \cdot q^{\,n-1} \qquad (n \ge 2)`)
       + note(R`Nếu đề cho hai số hạng (ví dụ $u_4$ và $u_{10}$), hãy <b>chia</b> chúng cho nhau để triệt tiêu $u_1$: $\dfrac{u_{10}}{u_4} = q^6$.`)
       + ex(R`<b>Ví dụ 3.</b> Cho cấp số nhân có $u_1 = 3$, $q = 2$. Tính $u_6$. Số $384$ là số hạng thứ mấy?`,
-           R`<p>$u_6 = 3\cdot 2^5 = 96$.</p><p>$3\cdot 2^{n-1} = 384$ $\iff 2^{n-1} = 128 = 2^7$ $\iff n = 8$. Vậy $384$ là số hạng thứ $8$.</p>`) },
+           R`<p>$u_6 = 3\cdot 2^5 = 96$.</p><p>$3\cdot 2^{n-1} = 384$ $\iff 2^{n-1} = 128 = 2^7$ $\iff n = 8$. Vậy $384$ là số hạng thứ $8$.</p>`)
+      + quiz([
+          { q: R`Trong cấp số nhân $(u_n)$ công bội $q$, công thức số hạng tổng quát là:`,
+            opts: [R`$u_n = u_1\cdot q^n$`, R`$u_n = u_1\cdot q^{\,n-1}$`, R`$u_n = u_1 + (n - 1)q$`, R`$u_n = q\cdot u_1^{\,n-1}$`], correct: 1,
+            explain: R`Số mũ của $q$ luôn là $n - 1$: $u_n = u_1\cdot q^{\,n-1}$.` }
+        ], "Luyện nhớ mục 2 · Số hạng tổng quát") },
 
   { id: "tinh-chat", title: "Tính chất ba số hạng liên tiếp",
     html: def("Định lí", R`<p>Trong một cấp số nhân, kể từ số hạng thứ hai, <b>bình phương</b> mỗi số hạng bằng <b>tích</b> hai số hạng đứng kề nó:</p>`)
       + formula(R`u_k^2 = u_{k-1}\cdot u_{k+1}`)
       + note(R`<b>Hệ quả:</b> ba số khác $0$ là $a, b, c$ (theo thứ tự đó) lập thành cấp số nhân $\iff b^2 = a\cdot c$.`)
       + ex(R`<b>Ví dụ 4.</b> Tìm $x$ để $x,\ x + 2,\ x + 3$ là ba số hạng liên tiếp của một cấp số nhân.`,
-           R`<p>$(x + 2)^2 = x(x + 3)$ $\iff x^2 + 4x + 4 = x^2 + 3x$ $\iff x = -4$.</p><p>Thử lại: ba số $-4, -2, -1$ có công bội $\dfrac{1}{2}$. Đúng.</p>`) },
+           R`<p>$(x + 2)^2 = x(x + 3)$ $\iff x^2 + 4x + 4 = x^2 + 3x$ $\iff x = -4$.</p><p>Thử lại: ba số $-4, -2, -1$ có công bội $\dfrac{1}{2}$. Đúng.</p>`)
+      + quiz([
+          { q: R`Ba số khác $0$ là $a, b, c$ lập thành cấp số nhân khi và chỉ khi:`,
+            opts: [R`$a + c = 2b$`, R`$b^2 = a\cdot c$`, R`$a^2 = b\cdot c$`, R`$c = a\cdot b$`], correct: 1,
+            explain: R`Bình phương số ở giữa bằng tích hai số kề nó: $b^2 = ac$.` }
+        ], "Luyện nhớ mục 3 · Tính chất 3 số") },
 
   { id: "tong", title: "Tổng n số hạng đầu",
     html: def("Định lí", R`<p>Gọi $S_n = u_1 + u_2 + \dots + u_n$ là tổng $n$ số hạng đầu của cấp số nhân có công bội $q$. Khi đó:</p>`)
       + formula(R`S_n = u_1\cdot\frac{1 - q^n}{1 - q}\quad (q \ne 1), \qquad S_n = n\,u_1\quad (q = 1)`)
       + note(R`Đếm đúng số số hạng $n$. Ví dụ $1 + 2 + 2^2 + \dots + 2^9$ có $10$ số hạng (từ $2^0$ đến $2^9$), không phải $9$.`)
       + ex(R`<b>Ví dụ 5.</b> Tính tổng $1 + 2 + 4 + 8 + \dots + 2^9$.`,
-           R`<p>Cấp số nhân $u_1 = 1$, $q = 2$, có $10$ số hạng.</p><p>$S_{10} = 1\cdot\dfrac{1 - 2^{10}}{1 - 2} = 2^{10} - 1 = 1023$.</p>`) },
+           R`<p>Cấp số nhân $u_1 = 1$, $q = 2$, có $10$ số hạng.</p><p>$S_{10} = 1\cdot\dfrac{1 - 2^{10}}{1 - 2} = 2^{10} - 1 = 1023$.</p>`)
+      + quiz([
+          { q: R`Tổng $n$ số hạng đầu của cấp số nhân có $q \ne 1$ là:`,
+            opts: [R`$S_n = u_1\cdot\dfrac{1 - q^n}{1 - q}$`, R`$S_n = \dfrac{n(u_1 + u_n)}{2}$`, R`$S_n = u_1\cdot\dfrac{1 - q^{n-1}}{1 - q}$`, R`$S_n = \dfrac{u_1}{1 - q}$`], correct: 0,
+            explain: R`Công thức đúng là $S_n = u_1\cdot\dfrac{1 - q^n}{1 - q}$ (chú ý mũ $n$, không phải $n - 1$).` }
+        ], "Luyện nhớ mục 4 · Tổng Sₙ") },
 
   { id: "thuc-te", title: "Vận dụng vào bài toán thực tế",
     html: R`<p>Khi một đại lượng cứ sau mỗi kì lại <b>nhân lên một số lần cố định</b> thì đó là cấp số nhân: vi khuẩn phân đôi, tiền gửi có lãi kép, giá trị tài sản giảm theo phần trăm…</p>

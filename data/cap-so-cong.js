@@ -4,12 +4,16 @@ const R = String.raw;
 
 const PARTS = [
   { id: "A", title: "Nhận biết cấp số cộng",
+    formula: R`$u_{n+1} = u_n + d$ ($d = u_{n+1} - u_n$ không đổi). Ba số $a, b, c$ lập thành CSC $\iff a + c = 2b$.`,
     recap: R`<b>Nhắc lại:</b> $(u_n)$ là cấp số cộng $\Leftrightarrow u_{n+1} = u_n + d$ với mọi $n$, số $d$ không đổi gọi là <b>công sai</b>. Ba số $a, b, c$ (theo thứ tự) lập thành cấp số cộng $\Leftrightarrow a + c = 2b$.` },
   { id: "B", title: "Số hạng tổng quát",
+    formula: R`$u_n = u_1 + (n - 1)d$ (từ hai số hạng: $u_k - u_m = (k - m)d$).`,
     recap: R`<b>Nhắc lại:</b> $u_n = u_1 + (n - 1)d$. Muốn tìm $u_1$ và $d$, viết các số hạng đề cho theo $u_1$ và $d$ rồi giải hệ.` },
   { id: "C", title: "Tổng n số hạng đầu",
+    formula: R`$S_n = \dfrac{n(u_1 + u_n)}{2} = \dfrac{n\big[2u_1 + (n - 1)d\big]}{2}$.`,
     recap: R`<b>Nhắc lại:</b> tổng $n$ số hạng đầu là $S_n = \dfrac{n(u_1 + u_n)}{2}$ hoặc $S_n = \dfrac{n\big[2u_1 + (n - 1)d\big]}{2}$.` },
   { id: "D", title: "Bài toán thực tế",
+    formula: R`Tăng/giảm đều $d$ mỗi bước: giá trị bậc thứ $n$ dùng $u_n = u_1 + (n - 1)d$; tổng cộng $n$ bậc dùng $S_n = \dfrac{n[2u_1 + (n - 1)d]}{2}$.`,
     recap: R`<b>Nhắc lại:</b> tìm xem đại lượng nào tăng (hoặc giảm) đều mỗi lần một lượng cố định. Đó là cấp số cộng: xác định $u_1$, $d$, rồi dùng công thức $u_n$ hoặc $S_n$.` }
 ];
 
@@ -92,7 +96,7 @@ const QS = [
 ];
 
 // ---------- LÝ THUYẾT
-const { def, formula, note, ex } = window.T;
+const { def, formula, note, ex, quiz } = window.T;
 
 const THEORY = [
   { id: "dinh-nghia", title: "Cấp số cộng là gì?",
@@ -110,14 +114,24 @@ const THEORY = [
       + formula(R`u_k = \frac{u_{k-1} + u_{k+1}}{2}`)
       + note(R`<b>Hệ quả:</b> ba số $a, b, c$ (theo thứ tự đó) lập thành cấp số cộng $\iff a + c = 2b$.`)
       + ex(R`<b>Ví dụ 3.</b> Tìm $x$ để $10 - 3x,\ 2x^2 + 3,\ 7 - 4x$ (theo thứ tự đó) lập thành cấp số cộng.`,
-           R`<p>$(10 - 3x) + (7 - 4x) = 2(2x^2 + 3)$ $\iff 17 - 7x = 4x^2 + 6$ $\iff 4x^2 + 7x - 11 = 0$.</p><p>$\Delta = 49 + 176 = 225$, nên $x = 1$ hoặc $x = -\dfrac{11}{4}$.</p><p>Thử với $x = 1$: ba số là $7, 5, 3$ (công sai $-2$). Đúng.</p>`) },
+           R`<p>$(10 - 3x) + (7 - 4x) = 2(2x^2 + 3)$ $\iff 17 - 7x = 4x^2 + 6$ $\iff 4x^2 + 7x - 11 = 0$.</p><p>$\Delta = 49 + 176 = 225$, nên $x = 1$ hoặc $x = -\dfrac{11}{4}$.</p><p>Thử với $x = 1$: ba số là $7, 5, 3$ (công sai $-2$). Đúng.</p>`)
+      + quiz([
+          { q: R`Ba số $a, b, c$ (theo thứ tự đó) lập thành một cấp số cộng khi và chỉ khi:`,
+            opts: [R`$b^2 = ac$`, R`$a + c = 2b$`, R`$a + b = 2c$`, R`$c - a = b$`], correct: 1,
+            explain: R`Số ở giữa là trung bình cộng hai số kề nó: $b = \dfrac{a + c}{2} \iff a + c = 2b$.` }
+        ], "Luyện nhớ mục 2 · Tính chất 3 số") },
 
   { id: "so-hang-tong-quat", title: "Số hạng tổng quát",
     html: def("Định lí", R`<p>Nếu cấp số cộng có số hạng đầu $u_1$ và công sai $d$ thì:</p>`)
       + formula(R`u_n = u_1 + (n - 1)\,d \qquad (n \ge 2)`)
       + note(R`Nếu đề cho hai số hạng bất kì (ví dụ $u_5$ và $u_{21}$), hãy viết cả hai theo $u_1$ và $d$ rồi giải hệ hai phương trình.`)
       + ex(R`<b>Ví dụ 4.</b> Cho cấp số cộng có $u_1 = 3$, $d = 4$. Tính $u_{20}$. Số $2025$ có phải là một số hạng của cấp số cộng không?`,
-           R`<p>$u_{20} = 3 + 19\cdot 4 = 79$.</p><p>Giả sử $u_n = 2025$: $3 + (n - 1)\cdot 4 = 2025$ $\iff n - 1 = 505{,}5$.</p><p>$n$ không phải số nguyên dương, nên $2025$ <b>không</b> là số hạng của cấp số cộng.</p>`) },
+           R`<p>$u_{20} = 3 + 19\cdot 4 = 79$.</p><p>Giả sử $u_n = 2025$: $3 + (n - 1)\cdot 4 = 2025$ $\iff n - 1 = 505{,}5$.</p><p>$n$ không phải số nguyên dương, nên $2025$ <b>không</b> là số hạng của cấp số cộng.</p>`)
+      + quiz([
+          { q: R`Trong cấp số cộng $(u_n)$ có công sai $d$, số hạng $u_{12}$ bằng:`,
+            opts: [R`$u_1 + 12d$`, R`$u_1 + 11d$`, R`$u_1\cdot d^{11}$`, R`$12u_1 + d$`], correct: 1,
+            explain: R`Áp dụng $u_n = u_1 + (n - 1)d$ với $n = 12$ được $u_{12} = u_1 + 11d$.` }
+        ], "Luyện nhớ mục 3 · Số hạng tổng quát") },
 
   { id: "tong", title: "Tổng n số hạng đầu",
     html: def("Định lí", R`<p>Gọi $S_n = u_1 + u_2 + \dots + u_n$ là tổng $n$ số hạng đầu của cấp số cộng. Khi đó:</p>`)
@@ -126,7 +140,12 @@ const THEORY = [
       + ex(R`<b>Ví dụ 5.</b> Tính tổng $1 + 2 + 3 + \dots + 100$.`,
            R`<p>Đây là cấp số cộng $u_1 = 1$, $u_{100} = 100$.</p><p>$S_{100} = \dfrac{100\,(1 + 100)}{2} = 5050$.</p>`)
       + ex(R`<b>Ví dụ 6.</b> Tính tổng $20$ số hạng đầu của cấp số cộng $5, 8, 11, \dots$`,
-           R`<p>$u_1 = 5$, $d = 3$.</p><p>$S_{20} = \dfrac{20\,(2\cdot 5 + 19\cdot 3)}{2}$ $= 10\cdot 67 = 670$.</p>`) },
+           R`<p>$u_1 = 5$, $d = 3$.</p><p>$S_{20} = \dfrac{20\,(2\cdot 5 + 19\cdot 3)}{2}$ $= 10\cdot 67 = 670$.</p>`)
+      + quiz([
+          { q: R`Công thức đúng tính tổng $n$ số hạng đầu của cấp số cộng $(u_n)$ theo $u_1$ và $d$ là:`,
+            opts: [R`$S_n = \dfrac{n\big[u_1 + (n - 1)d\big]}{2}$`, R`$S_n = \dfrac{n\big[2u_1 + (n - 1)d\big]}{2}$`, R`$S_n = n\big[2u_1 + (n - 1)d\big]$`, R`$S_n = u_1\cdot\dfrac{1 - d^n}{1 - d}$`], correct: 1,
+            explain: R`Nhớ hệ số $2$ trước $u_1$ và chia $2$: $S_n = \dfrac{n[2u_1 + (n - 1)d]}{2}$.` }
+        ], "Luyện nhớ mục 4 · Tổng Sₙ") },
 
   { id: "thuc-te", title: "Vận dụng vào bài toán thực tế",
     html: R`<p>Khi một đại lượng <b>tăng (hoặc giảm) đều</b> mỗi lần một lượng cố định thì đó là cấp số cộng: lương tăng thêm mỗi năm một khoản, mỗi hàng ghế nhiều hơn hàng trước vài ghế, mỗi bậc thang cao hơn bậc dưới…</p>

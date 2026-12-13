@@ -25,12 +25,16 @@ function hinhVuong() {
 
 const PARTS = [
   { id: "A", title: "Tính số hạng của dãy số",
+    formula: R`Cho $u_n$: thay $n = k$ để tính $u_k$. Cho truy hồi $u_{n+1} = f(u_n)$: tính lần lượt $u_2, u_3, \dots$ từ $u_1$.`,
     recap: R`<b>Nhắc lại:</b> muốn tính $u_k$ thì thay $n = k$ vào công thức. Với dãy cho bởi <b>hệ thức truy hồi</b>, tính lần lượt $u_2, u_3, \dots$ từ các số hạng đứng trước.` },
   { id: "B", title: "Dự đoán công thức số hạng tổng quát",
+    formula: R`Cộng thêm $d$ mỗi bước: $u_n = u_1 + (n-1)d$. Nhân thêm $q$ mỗi bước: $u_n = u_1\cdot q^{n-1}$. Đan dấu: $(-1)^n$ hoặc $(-1)^{n+1}$.`,
     recap: R`<b>Nhắc lại:</b> viết ra vài số hạng đầu, tìm quy luật giữa giá trị $u_n$ và vị trí $n$, rồi thử lại với $n = 1, 2, 3$.` },
   { id: "C", title: "Dãy số tăng, giảm, bị chặn",
+    formula: R`Tăng: $u_{n+1} - u_n > 0$ (hoặc $\dfrac{u_{n+1}}{u_n} > 1$ khi $u_n > 0$). Giảm: $u_{n+1} - u_n < 0$. Bị chặn: $m \le u_n \le M$ với mọi $n$.`,
     recap: R`<b>Nhắc lại:</b> xét hiệu $u_{n+1} - u_n$. Luôn dương thì dãy <b>tăng</b>, luôn âm thì dãy <b>giảm</b>. Dãy <b>bị chặn</b> khi có hai số $m, M$ sao cho $m \le u_n \le M$ với mọi $n$.` },
   { id: "D", title: "Bài toán thực tế",
+    formula: R`Gấp đôi sau mỗi chu kì: $u_n = u_0\cdot 2^n$. Tăng/giảm $p\%$ mỗi kì: $u_n = u_0\cdot\left(1 \pm \dfrac{p}{100}\right)^n$.`,
     recap: R`<b>Nhắc lại:</b> đọc kỹ đề để viết công thức $u_n$ hoặc hệ thức truy hồi, sau đó thay số để tính.` }
 ];
 
@@ -119,7 +123,7 @@ const QS = [
 ];
 
 // ---------- LÝ THUYẾT
-const { def, formula, note, ex } = window.T;
+const { def, formula, note, ex, quiz } = window.T;
 
 const THEORY = [
   { id: "dinh-nghia", title: "Dãy số là gì?",
@@ -161,7 +165,15 @@ const THEORY = [
            R`<p>$u_{n+1} - u_n$ $= \big[(n+1)^2 + (n+1) + 1\big] - \big[n^2 + n + 1\big]$ $= 2n + 2 > 0$ với mọi $n$.</p><p>Vậy dãy tăng.</p>`)
       + ex(R`<b>Ví dụ 6.</b> Xét tính tăng, giảm của dãy $u_n = \dfrac{3^n}{2^{n+1}}$.`,
            R`<p>$u_n > 0$ với mọi $n$, nên xét tỉ số: $\dfrac{u_{n+1}}{u_n} = \dfrac{3^{n+1}}{2^{n+2}}\cdot\dfrac{2^{n+1}}{3^n} = \dfrac{3}{2} > 1$.</p><p>Vậy dãy tăng.</p>`)
-      + note(R`Có dãy <b>không tăng cũng không giảm</b>, ví dụ dãy đổi dấu liên tục $u_n = (-1)^n$: $-1, 1, -1, 1, \dots$ Để chứng tỏ điều này, chỉ cần chỉ ra $u_1 > u_2$ nhưng $u_2 < u_3$.`) },
+      + note(R`Có dãy <b>không tăng cũng không giảm</b>, ví dụ dãy đổi dấu liên tục $u_n = (-1)^n$: $-1, 1, -1, 1, \dots$ Để chứng tỏ điều này, chỉ cần chỉ ra $u_1 > u_2$ nhưng $u_2 < u_3$.`)
+      + quiz([
+          { q: R`Dãy số $(u_n)$ là <b>dãy số tăng</b> khi và chỉ khi với mọi $n \in \mathbb{N}^*$:`,
+            opts: [R`$u_{n+1} - u_n < 0$`, R`$u_{n+1} - u_n > 0$`, R`$u_{n+1} = u_n$`, R`$u_n > 0$`], correct: 1,
+            explain: R`Dãy tăng $\iff u_{n+1} > u_n \iff u_{n+1} - u_n > 0$ với mọi $n$.` },
+          { q: R`Khi biết $u_n > 0$ với mọi $n$, nếu $\dfrac{u_{n+1}}{u_n} < 1$ thì $(u_n)$ là:`,
+            opts: [R`Dãy số tăng`, R`Dãy số không đổi`, R`Dãy số giảm`, R`Dãy đan dấu`], correct: 2,
+            explain: R`Với $u_n > 0$: $\dfrac{u_{n+1}}{u_n} < 1 \iff u_{n+1} < u_n \Rightarrow$ dãy giảm.` }
+        ], "Luyện nhớ mục 3 · Tăng, giảm") },
 
   { id: "bi-chan", title: "Dãy số bị chặn",
     html: def("Định nghĩa", R`<ul>
@@ -171,7 +183,15 @@ const THEORY = [
       </ul>`)
       + ex(R`<b>Ví dụ 7.</b> Chứng minh dãy $u_n = \dfrac{2n + 1}{n + 2}$ bị chặn.`,
            R`<p>Tách: $u_n = \dfrac{2(n + 2) - 3}{n + 2} = 2 - \dfrac{3}{n + 2}$.</p><p>Vì $\dfrac{3}{n+2} > 0$ nên $u_n < 2$. Vì $n \ge 1$ nên $\dfrac{3}{n+2} \le 1$, suy ra $u_n \ge 1$.</p><p>Vậy $1 \le u_n < 2$: dãy bị chặn.</p>`)
-      + note(R`Mẹo với phân thức $\dfrac{an + b}{cn + d}$: <b>tách phần nguyên</b> như ví dụ trên. Khi đó vừa thấy được dãy tăng hay giảm, vừa tìm được số chặn trên, chặn dưới.`) }
+      + note(R`Mẹo với phân thức $\dfrac{an + b}{cn + d}$: <b>tách phần nguyên</b> như ví dụ trên. Khi đó vừa thấy được dãy tăng hay giảm, vừa tìm được số chặn trên, chặn dưới.`)
+      + quiz([
+          { q: R`Dãy số $(u_n)$ được gọi là <b>bị chặn</b> khi nào?`,
+            opts: [R`Chỉ cần $u_n \le M$ với mọi $n$`, R`Chỉ cần $u_n \ge m$ với mọi $n$`, R`Tồn tại $m, M$ sao cho $m \le u_n \le M$ với mọi $n$`, R`$u_n > 0$ với mọi $n$`], correct: 2,
+            explain: R`Dãy bị chặn là dãy vừa bị chặn trên vừa bị chặn dưới: $m \le u_n \le M$.` },
+          { q: R`Dãy số nào sau đây <b>bị chặn</b>?`,
+            opts: [R`$u_n = 2n + 1$`, R`$u_n = n^2$`, R`$u_n = \dfrac{1}{n}$`, R`$u_n = -3n$`], correct: 2,
+            explain: R`Với $u_n = \dfrac{1}{n}$, ta có $0 < u_n \le 1$ với mọi $n \in \mathbb{N}^*$.` }
+        ], "Luyện nhớ mục 4 · Dãy bị chặn") }
 ];
 
 const SUMMARY = R`<ul>
